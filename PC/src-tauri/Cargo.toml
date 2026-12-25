@@ -1,0 +1,30 @@
+[package]
+name = "yozh-vpn"
+version = "1.0.0"
+description = "Shadow VPN Desktop Client"
+authors = ["Shadow VPN"]
+edition = "2021"
+default-run = "yozh-vpn"
+
+[[bin]]
+name = "yozh-vpn"
+path = "src/main.rs"
+
+[[bin]]
+name = "shadow-vpn-svc"
+path = "src/bin/shadow_vpn_svc.rs"
+
+[lib]
+name = "yozh_vpn_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "gzip", "deflate"] }
+winreg = "0.56"

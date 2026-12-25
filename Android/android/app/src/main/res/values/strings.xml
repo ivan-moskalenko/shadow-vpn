@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Shadow VPN</string>
+    <string name="title_activity_main">Shadow VPN</string>
+    <string name="package_name">com.yozhvpn.app</string>
+    <string name="custom_url_scheme">com.yozhvpn.app</string>
+</resources>

@@ -1,0 +1,16 @@
+{
+  "appId": "com.yozhvpn.app",
+  "appName": "Shadow VPN",
+  "webDir": "dist",
+  "backgroundColor": "#0a0a0c",
+  "android": {
+    "backgroundColor": "#0a0a0c",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0a0a0c"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="196" height="196" viewBox="0 0 196 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Power button">
+<circle id="Flat power surface" cx="98" cy="98" r="76.5" fill="#DC2626" stroke="#DC2626"/>
+<g id="Power">
+<path id="Vector" d="M98 79.6V96.3M86.8 86C84.5304 88.2247 82.9747 91.0749 82.3313 94.1872C81.6879 97.2996 81.986 100.533 83.1875 103.475C84.389 106.417 86.4395 108.935 89.0776 110.708C91.7157 112.48 94.8219 113.426 98 113.426C101.178 113.426 104.284 112.48 106.922 110.708C109.56 108.935 111.611 106.417 112.813 103.475C114.014 100.533 114.312 97.2996 113.669 94.1872C113.025 91.0749 111.47 88.2247 109.2 86" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" stroke="#F4F4F5"/>
+</g>
+</g>
+</svg>

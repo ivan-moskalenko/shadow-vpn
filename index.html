@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Shadow VPN</title>
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="apple-touch-icon" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <main class="app-frame" id="appFrame">
+
+      <!-- ==================== MAIN SCREEN ==================== -->
+      <section class="screen screen-main active" id="mainScreen" aria-label="Главный экран Shadow VPN">
+        <!-- Fixed Top Bar -->
+        <header class="top-bar anim-topbar">
+          <button class="icon-btn" id="btnSettings" type="button" aria-label="Настройки">
+            <img src="assets/icon-settings.svg" alt="" width="22" height="22" />
+          </button>
+          <span class="top-title">Shadow VPN</span>
+          <button class="icon-btn" id="btnAddServer" type="button" aria-label="Добавить сервер">
+            <img src="assets/icon-plus.svg" alt="" width="22" height="22" />
+          </button>
+        </header>
+
+        <!-- Scrollable Main Area -->
+        <div class="main-scroll-area" id="mainScrollArea">
+          <!-- Connection Controls -->
+          <div class="connection-controls">
+            <div class="connection-stack">
+              <button
+                class="power-btn anim-power"
+                id="btnPower"
+                type="button"
+                data-state="disconnected"
+                aria-label="Подключить VPN"
+              >
+                <!-- Single thin red pulse wave on connect -->
+                <span class="power-pulse-wave" id="powerPulseWave" aria-hidden="true"></span>
+
+                <!-- Circular Button Surface -->
+                <span class="power-circle">
+                  <!-- Hedgehog Logo (Offline & Online) -->
+                  <span class="power-layer power-layer-logo">
+                    <img src="assets/logo.svg" alt="" class="power-logo-img" width="84" height="73" />
+                  </span>
+
+                  <!-- 3D Golden Ring (Connecting) -->
+                  <span class="power-layer power-layer-ring">
+                    <span class="ring-slot power-ring-slot" id="powerRing" aria-hidden="true"></span>
+                  </span>
+                </span>
+              </button>
+
+              <!-- Status & Session/Mode -->
+              <div class="connection-meta anim-meta" id="connectionMeta">
+                <div class="status-row">
+                  <span class="status-dot" id="statusDot">
+                    <img src="assets/dot-offline.svg" alt="" class="dot-offline-img" width="6" height="6" />
+                    <img src="assets/dot-online.svg" alt="" class="dot-online-img" width="6" height="6" />
+                  </span>
+                  <span class="status-text" id="statusText">ОТКЛЮЧЕНО</span>
+                </div>
+
+                <!-- Mode Badge (non-interactive, shown when disconnected / connecting) -->
+                <div class="mode-pill mode-badge" id="btnMode">
+                  <span class="mode-label" id="modeLabel">Режим TUN</span>
+                </div>
+
+                <!-- Session Timer & Traffic (shown when connected) -->
+                <div class="session-info" id="sessionInfo" hidden>
+                  <div class="session-timer" id="sessionTimer">00:00:00</div>
+                  <div class="traffic-pill">
+                    <span class="traffic-val" id="speedDown">↓ 0,0 МБ/с</span>
+                    <span class="traffic-divider"></span>
+                    <span class="traffic-val" id="speedUp">↑ 0,0 МБ/с</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Server Management -->
+          <section class="server-management" aria-label="Управление серверами">
+            <div class="server-actions anim-actions">
+              <button class="action-pill-btn" id="btnTestPingAll" type="button">
+                <img src="assets/icon-ping.svg" alt="" width="16.5" height="9.2" />
+                <span>Проверить пинг</span>
+              </button>
+              <button class="collapse-all-btn" id="btnCollapseAll" type="button" aria-expanded="true">
+                <span id="collapseAllLabel">Свернуть всё</span>
+                <img src="assets/icon-collapse.svg" alt="" class="collapse-chevrons" width="15" height="15" />
+              </button>
+            </div>
+
+            <div class="server-groups" id="serverGroupsContainer">
+              <!-- Populated by app.js -->
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ==================== BOTTOM SHEET BACKDROP ==================== -->
+      <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true"></div>
+
+      <!-- ==================== SHEET: ADD SERVER (+) ==================== -->
+      <div class="bottom-sheet" id="sheetAddServer" role="dialog" aria-modal="true" aria-labelledby="sheetAddTitle" aria-hidden="true">
+        <div class="sheet-header">
+          <div class="sheet-handle-area" data-sheet-close="sheetAddServer">
+            <div class="sheet-handle"></div>
+          </div>
+          <h2 class="sheet-title sheet-title-lg" id="sheetAddTitle">Добавить сервер</h2>
+        </div>
+
+        <div class="sheet-options">
+          <button class="sheet-option" type="button" data-action="add-url">
+            <span class="option-tile option-tile-lg">
+              <img src="assets/icon-link.svg" alt="" width="20" height="20" />
+            </span>
+            <span class="option-label">Добавить подписку</span>
+            <img src="assets/icon-sheet-chevron.svg" alt="" class="option-chevron" width="17" height="17" />
+          </button>
+          <div class="sheet-divider sheet-divider-lg"></div>
+
+          <button class="sheet-option" type="button" data-action="paste-clipboard">
+            <span class="option-tile option-tile-lg">
+              <img src="assets/icon-clipboard.svg" alt="" width="20" height="20" />
+            </span>
+            <span class="option-label">Вставить из буфера обмена</span>
+            <img src="assets/icon-sheet-chevron.svg" alt="" class="option-chevron" width="17" height="17" />
+          </button>
+          <div class="sheet-divider sheet-divider-lg"></div>
+
+          <button class="sheet-option" type="button" data-action="scan-qr">
+            <span class="option-tile option-tile-lg">
+              <img src="assets/icon-qr.svg" alt="" width="20" height="20" />
+            </span>
+            <span class="option-label">QR-код</span>
+            <img src="assets/icon-sheet-chevron.svg" alt="" class="option-chevron" width="17" height="17" />
+          </button>
+          <div class="sheet-divider sheet-divider-lg"></div>
+
+          <button class="sheet-option" type="button" data-action="manual-config">
+            <span class="option-tile option-tile-lg">
+              <img src="assets/icon-sliders.svg" alt="" width="20" height="20" />
+            </span>
+            <span class="option-label">Ручной ввод</span>
+            <img src="assets/icon-sheet-chevron.svg" alt="" class="option-chevron" width="17" height="17" />
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== SHEET: GROUP MENU (...) ==================== -->
+      <div class="bottom-sheet sheet-group" id="sheetGroupMenu" role="dialog" aria-modal="true" aria-labelledby="sheetGroupTitle" aria-hidden="true">
+        <div class="sheet-header sheet-header-sm">
+          <div class="sheet-handle-area sheet-handle-area-sm" data-sheet-close="sheetGroupMenu">
+            <div class="sheet-handle"></div>
+          </div>
+          <h2 class="sheet-title sheet-title-md" id="sheetGroupTitle">Группа серверов</h2>
+        </div>
+
+        <div class="sheet-options">
+          <button class="sheet-option sheet-option-sm" type="button" data-action="group-refresh" id="refreshSubBtn" hidden>
+            <span class="option-tile option-tile-sm">
+              <img src="assets/icon-refresh.svg" alt="" width="20" height="20" />
+            </span>
+            <span class="option-label" id="refreshSubLabel">Обновить подписку</span>
+          </button>
+          <div class="sheet-divider sheet-divider-sm" id="refreshSubDivider" hidden></div>
+
+          <button class="sheet-option sheet-option-sm" type="button" data-action="group-scan-qr" id="scanQrGroupBtn" hidden>
+            <span class="option-tile option-tile-sm">
+              <img src="assets/icon-qr.svg" alt="" width="20" height="20" />
+            </span>
+            <span class="option-label">Отсканировать QR-код</span>
+          </button>
+          <div class="sheet-divider sheet-divider-sm" id="scanQrGroupDivider" hidden></div>
+
+          <button class="sheet-option sheet-option-sm" type="button" data-action="group-settings">
+            <span class="option-tile option-tile-sm">
+              <img src="assets/icon-settings.svg" alt="" width="22" height="22" />
+            </span>
+            <span class="option-label">Настройки</span>
+          </button>
+          <div class="sheet-divider sheet-divider-sm"></div>
+
+          <button class="sheet-option sheet-option-sm" type="button" data-action="group-routing">
+            <span class="option-tile option-tile-sm">
+              <img src="assets/icon-routing.svg" alt="" width="22" height="22" />
+            </span>
+            <span class="option-label">Маршрутизация</span>
+          </button>
+          <div class="sheet-divider sheet-divider-sm"></div>
+
+          <button class="sheet-option sheet-option-sm" type="button" data-action="group-ping">
+            <span class="option-tile option-tile-sm">
+              <img src="assets/icon-ping.svg" alt="" width="16.5" height="9.2" />
+            </span>
+            <span class="option-label">Пинг</span>
+          </button>
+          <div class="sheet-divider sheet-divider-sm"></div>
+
+          <button class="sheet-option sheet-option-sm" type="button" data-action="group-pin">
+            <span class="option-tile option-tile-sm">
+              <img src="assets/icon-pin.svg" alt="" width="22" height="22" />
+            </span>
+            <span class="option-label" id="pinGroupLabel">Закрепить</span>
+          </button>
+          <div class="sheet-divider sheet-divider-sm"></div>
+
+          <button class="sheet-option sheet-option-sm" type="button" data-action="group-delete">
+            <span class="option-tile option-tile-sm option-tile-danger">
+              <img src="assets/icon-trash.svg" alt="" width="22" height="22" />
+            </span>
+            <span class="option-label">Удалить</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== NAVIGATION STACK (PUSHED SCREENS) ==================== -->
+      <div class="nav-stack" id="navStack" aria-live="polite"></div>
+
+      <!-- ==================== TOP BANNER ==================== -->
+      <div class="top-banner" id="topBanner" role="status" aria-live="polite">
+        <span class="top-banner-dot" aria-hidden="true"></span>
+        <span class="top-banner-text" id="topBannerText"></span>
+      </div>
+
+      <!-- ==================== TOAST NOTIFICATION ==================== -->
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    </main>
+  </div>
+
+  <script src="ring3d.js"></script>
+  <script src="vendor/jsQR.js"></script>
+  <script src="vendor/qrcode.js"></script>
+  <script src="vendor/qrcode_UTF8.js"></script>
+  <script src="i18n.js"></script>
+  <script src="configBuilder.js"></script>
+  <script src="screens.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

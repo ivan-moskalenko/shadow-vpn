@@ -1,0 +1,21 @@
+{
+  "name": "yozh-vpn-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shadow VPN Android / Android TV (Capacitor)",
+  "scripts": {
+    "copy-web": "node sync.mjs",
+    "sync": "node sync.mjs && npx cap sync android",
+    "build-debug": "npm run sync && cd android && .\\gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor-mlkit/barcode-scanning": "^7.0.0",
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "jsqr": "^1.4.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.0.0"
+  }
+}

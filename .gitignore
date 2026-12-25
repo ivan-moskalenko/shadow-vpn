@@ -1,0 +1,20 @@
+# Keystores & signing secrets
+*.jks
+*.keystore
+*keystore.properties
+
+# Release binaries
+releases/
+
+# Dependencies & build artifacts
+node_modules/
+PC/dist/
+PC/src-tauri/target/
+Android/dist/
+Android/android/.gradle/
+Android/android/build/
+Android/android/app/build/
+Android/android/capacitor-cordova-android-plugins/build/
+Android/android/app/src/main/assets/public/
+.DS_Store
+Thumbs.db

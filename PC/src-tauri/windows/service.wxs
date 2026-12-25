@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Fragment>
+    <DirectoryRef Id="INSTALLDIR">
+      <Component Id="ShadowVpnSvcReg" Guid="c4d7b210-8e34-4a56-9b11-7a92e03c1101">
+        <RegistryValue Root="HKLM" Key="Software\ShadowVPN" Name="ServiceInstalled" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <CustomAction
+      Id="ShadowVpnInstallSvc"
+      Directory="INSTALLDIR"
+      Execute="deferred"
+      Impersonate="no"
+      Return="ignore"
+      ExeCommand='cmd.exe /c sc.exe stop ShadowVpnSvc &amp; sc.exe delete ShadowVpnSvc &amp; sc.exe create ShadowVpnSvc binPath= "[INSTALLDIR]shadow-vpn-svc.exe" start= auto DisplayName= "Shadow VPN Service" &amp; sc.exe start ShadowVpnSvc' />
+
+    <CustomAction
+      Id="ShadowVpnRemoveSvc"
+      Directory="INSTALLDIR"
+      Execute="deferred"
+      Impersonate="no"
+      Return="ignore"
+      ExeCommand='cmd.exe /c sc.exe stop ShadowVpnSvc &amp; sc.exe delete ShadowVpnSvc' />
+
+    <InstallExecuteSequence>
+      <Custom Action="ShadowVpnInstallSvc" After="InstallFiles">NOT Installed</Custom>
+      <Custom Action="ShadowVpnRemoveSvc" Before="RemoveFiles">REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE</Custom>
+    </InstallExecuteSequence>
+  </Fragment>
+</Wix>
